@@ -28,7 +28,7 @@ The project uses the [Memotion 3.0 Hinglish meme dataset](https://github.com/Shr
 
 ## Results
 
-The models were evaluated on a held-out test split using accuracy and macro-F1.
+The models were evaluated over three fixed seeds on a stratified, held-out test split of 1,050 examples. Values below are mean scores; the full mean-and-standard-deviation table is generated in `results/tables/summary.csv`.
 
 | Model | Accuracy | Macro-F1 |
 | --- | ---: | ---: |
@@ -38,6 +38,8 @@ The models were evaluated on a held-out test split using accuracy and macro-F1.
 | Attention fusion | 37.14% | 35.68% |
 
 Text XLM-R gave the strongest result in this experiment.
+
+> This is a course project, not a production sentiment system. Hinglish sarcasm, image-text mismatch, and cultural references remain difficult. The fusion heads in this frozen-feature setup did not outperform the text-only baseline.
 
 ## Run the Project
 
@@ -58,10 +60,29 @@ scripts/    helper scripts
 output/     final PPT and report PDF
 ```
 
+## Reproducibility
+
+The public repository deliberately excludes downloaded dataset files, cached model weights, checkpoints, raw prediction exports, and individual meme error examples. This keeps the repository lightweight and respects the dataset distribution terms.
+
+After obtaining the Memotion 3 data through its official source, follow [scripts/download_data.md](scripts/download_data.md), then run:
+
+```bash
+python -m src.data --csv data/raw/memotion/labels/memotion3/train.csv --image_root data/raw/memotion/extracted/trainImages
+python -m src.features --text_model xlm-roberta-base --confirm_size
+python scripts/run_experiments.py --skip_cache --text_models xlm-roberta-base --fusion_text_model xlm-roberta-base
+MPLBACKEND=Agg python -m src.evaluate
+```
+
+The IndicBERT experiment requires approved access to its Hugging Face repository.
+
 ## Submission Files
 
 - `output/svgnlpppt.pptx`
 - `output/svgnlpreport.pdf`
+
+## Team contribution record
+
+See [CONTRIBUTIONS.md](CONTRIBUTIONS.md) for the project contribution record.
 
 ## References
 

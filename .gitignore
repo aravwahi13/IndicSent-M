@@ -1,4 +1,5 @@
 .venv/
+.venv_showcase/
 __pycache__/
 /.pycache/
 /.mplconfig/
@@ -12,7 +13,12 @@ data/processed/
 features/
 checkpoints/
 results/logs/
+results/predictions_*.csv
+results/figures/error_*.png
 docs/*.png
+.codex-build/
+.codex-finalizer/
+.codex-output/
 
 # Keep folder placeholders, not downloaded data or cached models
 !data/raw/.gitkeep
